@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Target</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #222, #333);
+      color: #e2f0c8;
+      text-align: center;
+      padding-top: 100px;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 250px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #080707;
+      color: rgb(0, 255, 64);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .scare-mode {
+      background: red;
+      color: black;
+    }
+
+    .shake {
+      animation: shake 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(1px, 1px); }
+      25% { transform: translate(-1px, 2px); }
+      50% { transform: translate(-3px, 1px); }
+      75% { transform: translate(2px, -2px); }
+      100% { transform: translate(1px, 1px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Masukkan Nomor HP Target</h1>
+  <input type="text" id="nomor" placeholder="08xxxxxxx">
+  <button onclick="mulai()">kirim</button>
+
+  <audio id="scream" src="AUD-20250913-WA0030.mp3" preload="auto"></audio>
+
+  <script>
+    function mulai() {
+      const nomor = document.getElementById("nomor").value;
+      if (nomor.trim() === "") {
+        alert("Masukkan nomor dulu dong 😅");
+        return;
+      }
+
+      // Ubah tampilan jadi "serem"
+      document.body.classList.add("scare-mode", "shake");
+
+      // Mainkan suara hantu
+      const scream = document.getElementById("scream");
+      scream.volume = 1.0; // suara full
+      scream.play();
+
+      // Opsional: ubah teks halaman
+      document.querySelector("h1").textContent = "hakan anying... 👻";
+    }
+  </script>
+
+</body>
+</html>
